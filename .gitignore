@@ -1,0 +1,113 @@
+# =========================
+# VARIABLES Y CREDENCIALES
+# =========================
+.env
+.env.*
+!.env.example
+
+credentials.json
+token.json
+client_secret*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# =========================
+# PYTHON
+# =========================
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# =========================
+# ENTORNOS VIRTUALES
+# =========================
+venv/
+.venv/
+env/
+ENV/
+
+# =========================
+# IDE Y SISTEMA
+# =========================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# LOGS
+# =========================
+*.log
+logs/
+
+# =========================
+# DATOS OPERATIVOS
+# =========================
+data/downloads/*
+data/uploads/*
+data/input/generated/*
+data/output/*
+data/history/*.db
+data/history/*.sqlite
+data/history/*.sqlite3
+
+# Conservar carpetas vacías
+!data/downloads/.gitkeep
+!data/uploads/.gitkeep
+!data/input/generated/.gitkeep
+!data/output/.gitkeep
+!data/history/.gitkeep
+
+# =========================
+# ARCHIVOS REALES DE CLIENTES
+# =========================
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
+
+# =========================
+# EXCEL GENERADOS
+# =========================
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+
+# Permitir plantillas oficiales concretas
+!data/templates/*.xlsx
+!app/web/static/assets/*.png
+!docs/img/*.png
+
+# =========================
+# PLAYWRIGHT Y TESTS
+# =========================
+playwright-report/
+test-results/
+trace.zip
+
+# =========================
+# TEMPORALES
+# =========================
+*.tmp
+*.temp
+*.bak
+*.swp
+~$*
+
+# Entradas reales copiadas desde aseguradoras
+data/input/*.txt
+
+# Permitir solamente ejemplos anonimizados
+!data/input/examples/
+!data/input/examples/*.example.txt

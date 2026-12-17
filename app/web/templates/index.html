@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <title>Automatización NetPolizas</title>
+  <link rel="icon" type="image/png" href="/static/assets/athena-main.png">
+  <link rel="stylesheet" href="/static/styles.css?v={{ asset_version }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="ambient ambient-three"></div>
+  <div class="noise-layer"></div>
+<main class="page-shell">
+    <section class="hero liquid-panel">
+      <div class="hero-copy">
+        <span class="eyebrow">ATHENA · CONTROL OPERATIVO</span>
+        <h1>Automatización <span>NetPolizas</span></h1>
+        <p>
+          Procesa TXT, PDF o imágenes, valida registros y ejecuta el flujo completo
+          desde una sola experiencia.
+        </p>
+</div>
+
+      <div class="hero-orbit" aria-label="Imagen principal Athena">
+        <div class="orbit-ring ring-a"></div>
+        <div class="orbit-ring ring-b"></div>
+        <div class="coin-scene" id="athenaCoin" tabindex="0" role="button"
+             aria-label="Imagen Athena. Haz doble clic para descubrir un secreto.">
+          <div class="coin-card">
+            <div class="coin-face coin-front">
+              <canvas id="athenaMainCanvas" class="athena-main-canvas"></canvas>
+              <img
+                id="athenaMainSource"
+                src="/static/assets/athena-main.png"
+                alt="Athena"
+                class="source-image"
+              >
+            </div>
+            <div class="coin-face coin-back">
+              <div class="secret-mark">HsA</div>
+              <p>Encontraste una pequeña huella escondida.</p>
+              <strong>HsA estuvo aquí ✦</strong>
+            </div>
+          </div>
+        </div>
+</div>
+    </section>
+
+    <section class="workflow-grid">
+      <aside class="workflow-rail liquid-panel">
+        <div class="rail-title">
+          <span>Flujo</span>
+          <strong>4 pasos</strong>
+        </div>
+        <ol class="steps">
+          <li class="step active" data-step="1">
+            <span>01</span>
+            <div>
+              <strong>Compañía</strong>
+              <small>Selecciona aseguradora</small>
+            </div>
+          </li>
+          <li class="step" data-step="2">
+            <span>02</span>
+            <div>
+              <strong>Entrada</strong>
+              <small>TXT, imagen o PDF</small>
+            </div>
+          </li>
+          <li class="step" data-step="3">
+            <span>03</span>
+            <div>
+              <strong>Vista previa</strong>
+              <small>Revisa registros</small>
+            </div>
+          </li>
+          <li class="step" data-step="4">
+            <span>04</span>
+            <div>
+              <strong>Ejecución</strong>
+              <small>Automatización completa</small>
+            </div>
+          </li>
+        </ol>
+      </aside>
+
+      <section class="workspace liquid-panel">
+        <form id="previewForm">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">PASO 1</span>
+              <h2>Elige la compañía</h2>
+              <p>Cada compañía conserva sus propias reglas de extracción.</p>
+            </div>
+          </div>
+
+          <div class="company-grid">
+            <button type="button" class="company-card" data-company="protecta">
+              <span class="company-icon">PR</span>
+              <span>
+                <strong>Protecta</strong>
+                <small>SCTR Pensión, Vida Ley y SOAT</small>
+              </span>
+              <i></i>
+            </button>
+            <button type="button" class="company-card" data-company="sanitas">
+              <span class="company-icon">SA</span>
+              <span>
+                <strong>Sanitas</strong>
+                <small>SCTR Salud, Potestativo y Plan Regular</small>
+              </span>
+              <i></i>
+            </button>
+            <button type="button" class="company-card" data-company="pacifico">
+              <span class="company-icon">PA</span>
+              <span>
+                <strong>Pacífico</strong>
+                <small>Salud y Vida Ley</small>
+              </span>
+              <i></i>
+            </button>
+            <button type="button" class="company-card" data-company="rimac">
+              <span class="company-icon">RI</span>
+              <span>
+                <strong>Rímac</strong>
+                <small>Salud y Vida Ley</small>
+              </span>
+              <i></i>
+            </button>
+            <button type="button" class="company-card" data-company="mapfre">
+              <span class="company-icon">MA</span>
+              <span>
+                <strong>MAPFRE</strong>
+                <small>EPS, Perú y Vida</small>
+              </span>
+              <i></i>
+            </button>
+            <button type="button" class="company-card" data-company="la_positiva">
+              <span class="company-icon">LP</span>
+              <span>
+                <strong>La Positiva</strong>
+                <small>Seguros generales</small>
+              </span>
+              <i></i>
+            </button>
+            <button type="button" class="company-card" data-company="qualitas">
+              <span class="company-icon">QU</span>
+              <span>
+                <strong>Quálitas</strong>
+                <small>Vehicular</small>
+              </span>
+              <i></i>
+            </button>
+          </div>
+
+          <div class="section-divider"></div>
+
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">PASO 2</span>
+              <h2>Selecciona la entrada</h2>
+              <p>Pega el contenido, sube un TXT, procesa una imagen con OCR o sube el PDF de la liquidación.</p>
+            </div>
+          </div>
+
+          <div class="source-switch locked">
+            <button type="button" class="source" data-type="text">
+              <span class="source-icon">T</span>
+              <span>
+                <strong>Texto / TXT</strong>
+                <small>Pegar o subir archivo</small>
+              </span>
+            </button>
+            <button type="button" class="source" data-type="image">
+              <span class="source-icon">◫</span>
+              <span>
+                <strong>Imagen OCR</strong>
+                <small>PNG, JPG o JPEG</small>
+              </span>
+            </button>
+            <button type="button" class="source" data-type="pdf">
+              <span class="source-icon">⎙</span>
+              <span>
+                <strong>PDF de liquidación</strong>
+                <small>Factura Comisiones del NET</small>
+              </span>
+            </button>
+            <!-- Subir avisos sin liquidación de comisiones (compañías con lector de avisos) -->
+            <button type="button" class="source hidden" data-type="avisos_pdf" data-solo-company="sanitas protecta qualitas pacifico rimac mapfre">
+              <span class="source-icon">⎘</span>
+              <span>
+                <strong>PDF de avisos</strong>
+                <small>Facturas sin liquidación</small>
+              </span>
+            </button>
+          </div>
+
+          <div id="textInput" class="input-zone hidden">
+            <textarea id="textArea" placeholder="Pega aquí el texto de la compañía..."></textarea>
+            <label class="compact-upload">
+              <input id="txtFile" type="file" accept=".txt">
+              <span id="txtFileName">Arrastra o selecciona un archivo TXT</span>
+            </label>
+          </div>
+
+          <div id="imageInput" class="input-zone hidden">
+            <label class="dropzone">
+              <input id="imageFile" type="file" accept=".png,.jpg,.jpeg">
+              <span class="drop-icon">↥</span>
+              <strong>Arrastra o selecciona una imagen</strong>
+              <small id="fileName">Ningún archivo seleccionado</small>
+            </label>
+          </div>
+
+          <div id="pdfInput" class="input-zone hidden">
+            <label class="dropzone">
+              <input id="pdfFile" type="file" accept=".pdf,application/pdf">
+              <span class="drop-icon">↥</span>
+              <strong>Arrastra o selecciona el PDF de la liquidación</strong>
+              <small id="pdfFileName">Se leen sus registros sin copiar ni pegar</small>
+            </label>
+          </div>
+
+          <div id="avisosPdfInput" class="input-zone hidden">
+            <label class="dropzone">
+              <input id="avisosPdfFiles" type="file" accept=".pdf,application/pdf,.zip,application/zip" multiple>
+              <span class="drop-icon">↥</span>
+              <strong>Arrastra o selecciona los PDFs de los avisos</strong>
+              <small id="avisosPdfInfo">Sin datos de comisión; fecha de pago = fecha de emisión.</small>
+            </label>
+          </div>
+
+          <button id="previewBtn" type="submit" class="primary-button">
+            <span>Analizar entrada</span>
+            <b>→</b>
+          </button>
+        </form>
+      </section>
+    </section>
+
+    <section id="previewSection" class="panel liquid-panel hidden">
+      <div class="section-heading split">
+        <div>
+          <span class="eyebrow">VISTA PREVIA</span>
+          <h2>Registros detectados</h2>
+          <p>Confirma la información antes de ejecutar la carga.</p>
+        </div>
+        <div class="record-badge"><b id="recordCount">0</b><span>registros</span></div>
+      </div>
+
+      <div class="table-shell">
+        <table>
+          <thead id="previewHead"></thead>
+          <tbody id="previewBody"></tbody>
+        </table>
+      </div>
+
+      <div id="avisoPdfsBox" class="aviso-pdfs hidden">
+        <label class="dropzone">
+          <input id="avisoPdfs" type="file" accept=".pdf,application/pdf,.zip,application/zip" multiple>
+          <span class="drop-icon">↥</span>
+          <strong id="avisoPdfsTitulo">Arrastra o sube los PDFs de los avisos</strong>
+          <small id="avisoPdfsInfo">La póliza se toma del PDF aunque la liquidación diga otra. Los avisos sin PDF se buscan en Gmail.</small>
+        </label>
+        <div id="avisoPdfsList" class="aviso-pdfs-list"></div>
+      </div>
+
+      <div class="run-bar">
+        <label class="toggle-option">
+          <input id="allowCreate" type="checkbox" checked>
+          <span class="toggle-ui"></span>
+          <span>
+            <strong>Permitir creación de pólizas faltantes</strong>
+            <small>Solo cuando los datos estén completos.</small>
+          </span>
+        </label>
+
+        <button id="runBtn" type="button" class="primary-button compact">
+          <span>Ejecutar automatización</span>
+          <b>▶</b>
+        </button>
+      </div>
+    </section>
+
+    <section id="progressSection" class="panel liquid-panel hidden">
+      <div class="progress-head">
+        <div>
+          <span class="eyebrow">PROCESO EN CURSO</span>
+          <h2 id="progressTitle">Preparando automatización</h2>
+        </div>
+        <div class="spinner"></div>
+      </div>
+
+      <div id="confirmPanel" class="confirm-panel hidden"></div>
+      <!-- Avance y Consola se actualizan a la vez; las pestañas solo cambian lo que se ve. -->
+      <div class="job-tabs" role="tablist">
+        <button type="button" class="job-tab active" role="tab" data-job-tab="avance" aria-selected="true">Avance</button>
+        <button type="button" class="job-tab" role="tab" data-job-tab="consola" aria-selected="false">Consola</button>
+      </div>
+      <ol id="jobSteps" class="job-steps" data-job-panel="avance"></ol>
+      <pre id="jobLogs" class="log-console hidden" data-job-panel="consola"></pre>
+      <div id="resultCards" class="result-grid hidden"></div>
+      <div id="detailedResults" class="detailed-results hidden"></div>
+    </section>
+
+    <section id="historySection" class="panel liquid-panel history-panel">
+      <div class="section-heading split">
+        <div>
+          <span class="eyebrow">ARCHIVOS GENERADOS</span>
+          <h2>Historial de Excel</h2>
+          <p>Consulta y descarga archivos recientes separados por compañía.</p>
+        </div>
+        <button id="refreshHistoryBtn" type="button" class="secondary-button">
+          Actualizar
+        </button>
+      </div>
+
+      <div id="historyCompanyTabs" class="history-tabs">
+        <button type="button" class="history-tab active" data-company="">Todos</button>
+        <button type="button" class="history-tab" data-company="protecta">Protecta</button>
+        <button type="button" class="history-tab" data-company="sanitas">Sanitas</button>
+        <button type="button" class="history-tab" data-company="pacifico">Pacífico</button>
+        <button type="button" class="history-tab" data-company="rimac">Rímac</button>
+        <button type="button" class="history-tab" data-company="mapfre">MAPFRE</button>
+        <button type="button" class="history-tab" data-company="la_positiva">La Positiva</button>
+        <button type="button" class="history-tab" data-company="qualitas">Quálitas</button>
+      </div>
+
+      <div id="excelHistoryList" class="history-list">
+        <p class="empty-result">Cargando historial...</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="alert" class="alert hidden"></div>
+
+  <footer class="site-footer">
+    <span>ATHENA · Automatización NetPolizas</span>
+    <span>Operación inteligente, simple y segura.</span>
+  </footer>
+
+  <button id="btnSubir" class="btn-subir" type="button" title="Subir al inicio" aria-label="Subir al inicio"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button>
+
+  <script src="/static/app.js?v={{ asset_version }}"></script>
+</body>
+</html>
